@@ -14,6 +14,8 @@ Choose **Mixed bag** to cycle through all three question types, or pick one to p
 
 For multiple-choice questions, tap an answer or press **A–D** or **1–4**. After a round, choose **Practice misses** to try the flags you missed again.
 
+The theme follows your device setting on first visit. Use the moon or sun button in the header to switch themes. Your choice is saved in the current browser.
+
 ## Between rounds
 
 - **Flag atlas** lets you search by country or filter by region. Select a flag to see it up close and read its trivia.
