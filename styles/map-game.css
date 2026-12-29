@@ -1,0 +1,124 @@
+.map-launch {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 1rem;
+  text-align: left;
+}
+.map-launch .token {
+  --t: #bce8f3;
+}
+.map-launch span:last-child {
+  margin-left: auto;
+}
+#mapGame {
+  margin-block: 1rem;
+}
+#mapGame [hidden] {
+  display: none;
+}
+#mapGame h2 {
+  margin-block: 0.4rem;
+}
+#mapTitle:focus {
+  outline: none;
+}
+
+.map-board {
+  position: relative;
+  overflow: hidden;
+  border: var(--line);
+  border-radius: 12px;
+  background: #b6dfe8;
+  color: #25263e;
+  margin: 1rem 0;
+}
+#worldMap {
+  display: block;
+  width: 100%;
+  height: clamp(330px, 55vh, 620px);
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+}
+#worldMap:active {
+  cursor: grabbing;
+}
+#worldMap:focus-visible {
+  outline: 3px solid #7852cd;
+  outline-offset: -4px;
+}
+#mapLand path {
+  fill: #d0dfb4;
+  stroke: #768d84;
+  stroke-width: 0.7;
+  vector-effect: non-scaling-stroke;
+  fill-rule: evenodd;
+}
+@media (hover: hover) {
+  #mapLand path:hover {
+    fill: #ffe39a;
+    cursor: pointer;
+  }
+}
+#mapLand path.miss {
+  fill: #ed927e;
+}
+#mapLand path.found {
+  fill: #4bb889;
+  stroke: #245840;
+}
+.map-tools {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  gap: 4px;
+}
+.map-tools button {
+  min-width: 40px;
+  min-height: 40px;
+  background: #fff9e9;
+  color: #25263e;
+  border: 2px solid #25263e;
+  border-radius: 8px;
+}
+.map-tools button:disabled {
+  opacity: 0.6;
+}
+.map-actions {
+  gap: 12px;
+  min-height: 45px;
+}
+#mapStatus {
+  font-weight: 700;
+}
+#mapAim {
+  display: none;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+#worldMap:focus-visible + #mapAim {
+  display: block;
+}
+#mapAim::before,
+#mapAim::after {
+  content: "";
+  position: absolute;
+  left: 7px;
+  width: 2px;
+  height: 16px;
+  background: #25263e;
+  box-shadow: 0 0 2px white;
+}
+#mapAim::after {
+  transform: rotate(90deg);
+}
+
+#mapLand path.found {stroke-width: 3px; pointer-events:visiblePainted}

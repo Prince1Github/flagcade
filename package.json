@@ -1,0 +1,11 @@
+{
+  "name": "flagcade",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "node tests/smoke.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1"
+  }
+}

@@ -1,41 +1,25 @@
-﻿# Flagcade
+# Flagcade
 
-Practice 197 country flags in ten-question rounds. [Play Flagcade](https://prince1github.github.io/flagcade/)
+[Play Flagcade](https://prince1github.github.io/flagcade/)
 
-## How to play
+Practice 197 flags in ten-question rounds. Choose Mixed bag, Name the country, Pick the flag, or Type it in. Use A–D or 1–4 for multiple choice. Typed answers accept accents, aliases and unique fragments of at least three letters. Practice missed flags after a round.
 
-Choose **Mixed bag** to cycle through all three question types, or pick one to practice on its own.
+Choose Map in the header to start a five-country match. Click or tap the target within three tries to earn a point. After three misses, or when you choose Show me, the map highlights the answer. Sound-enabled play gives a short chime after each guess. The final screen shows your score out of five.
 
-| Mode | How to answer |
-| --- | --- |
-| Name the country | Look at a flag and choose one of four country names. |
-| Pick the flag | Read a country name and choose its flag from four designs. |
-| Type it in | Enter the country name or a unique fragment of at least three letters. Accents and capitalization are optional. |
+Browse the flag atlas by name or region, open a flag for its trivia, or use the trivia ticker between questions. The question bag, mode, theme and sound preferences use the existing browser storage keys.
 
-For multiple-choice questions, tap an answer or press **A–D** or **1–4**. After a round, choose **Practice misses** to try the flags you missed again.
+## Development
 
-The theme follows your device setting on first visit. Use the moon or sun button in the header to switch themes. Your choice is saved in the current browser.
+Open `index.html` directly for offline play or run `python -m http.server 8000` from this directory and visit `http://localhost:8000`. GitHub Pages serves the repository root. All runtime assets are local and there is no build step.
 
-## Between rounds
+- `index.html` defines the page and loads the scripts in dependency order.
+- `styles/` contains the arcade theme and map-game styles.
+- `src/` contains the shared helpers, settings, quiz, atlas, trivia, hero, map game and app navigation.
+- `data/` contains country facts and simplified world boundary paths.
+- `assets/` contains the 197 original flag images.
 
-- **Flag atlas** lets you search by country or filter by region. Select a flag to see it up close and read its trivia.
-- **Trivia ticker** cycles through 197 facts. Use the arrows to browse or pause on a favorite.
-- **My stats** tracks accuracy, flags practiced, completed rounds, and your best ten-question score. Progress is saved in the current browser on each device.
+Flag artwork comes from [Flagpedia](https://flagpedia.net/). The map uses [Natural Earth 1:10m country boundaries](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/) simplified with shared borders preserved. All 197 Flagcade countries have selectable geometry. Pan and zoom use a locally bundled copy of D3; its license is in `vendor/`.
 
-The collection covers the 193 UN member states, Palestine, Vatican City, Kosovo, and Taiwan.
+## Browser checks
 
-## Run it locally
-
-Download the repository and open `index.html` in a browser. The flag images are embedded, so the downloaded copy works offline.
-
-## How it works
-
-Flagcade is a static web app served by GitHub Pages. Its single file contains three familiar pieces:
-
-- **HTML** defines the quiz, atlas, trivia panel, and stats view.
-- **CSS** in the `<style>` block controls the arcade theme and mobile layout.
-- **JavaScript** in the `<script>` block runs the quiz, checks answers, rotates facts, and saves progress with `localStorage`. The `countries` array contains the flag artwork and trivia. The hero illustration is drawn with Canvas.
-
-To change the app, edit `index.html`, open it locally to test, and push to `main`. GitHub Pages serves the repository root directly.
-
-Flag artwork comes from [Flagpedia](https://flagpedia.net/).
+Run `npm ci`, `npx playwright install chromium`, then `npm test`. The suite exercises the quiz, missed-flag review, atlas, navigation, and locator rounds at desktop and mobile widths, including keyboard and touch input.
